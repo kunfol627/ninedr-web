@@ -1,512 +1,92 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>鹿鳴 LuMing ｜ 頂級商會與大型協會專屬的 LINE 輕量營運利器</title>
-    <meta name="description" content="專為大型發展協會、扶輪社、工商社團打造的數位營運美學。「鹿鳴 LuMing」深度融入 LINE 報名生態，堅持免留電話、不碰金流，給予貴賓最高規格的隱私保護。">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Lato:wght@400;700&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        base: '#f7f5f0',      
-                        teal: '#456c6f',      
-                        tealDark: '#385658',  
-                        brick: '#bd523b',     
-                        brickDark: '#a4432f', 
-                        grayDark: '#2C3E50',  
-                        grayText: '#4a4a4a',  
-                        grayBorder: '#e0dbd1',
-                        brandGold: '#D4AF37',
-                        brandNavy: '#0B132B'
-                    },
-                    animation: {
-                        'pulse-gold': 'pulse-gold 2s infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        'pulse-gold': {
-                            '0%': { boxShadow: '0 0 0 0 rgba(212, 175, 55, 0.7)' },
-                            '70%': { boxShadow: '0 0 0 20px rgba(212, 175, 55, 0)' },
-                            '100%': { boxShadow: '0 0 0 0 rgba(212, 175, 55, 0)' }
-                        },
-                        'float': {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-15px)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            font-family: "Cormorant Garamond", "Noto Serif TC", "Songti TC", "PingFang TC", "Microsoft JhengHei", serif;
-            background-color: #f7f5f0;
-            color: #333333;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        h1, h2, h3, .display-title {
-            font-family: "Playfair Display", "Noto Serif TC", serif;
-            color: #456c6f;
-            font-weight: 700;
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #f7f5f0; }
-        ::-webkit-scrollbar-thumb { background: #e0dbd1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #456c6f; }
-
-        .btn-primary {
-            background-color: #bd523b;
-            color: #f7f5f0;
-            padding: 12px 28px;
-            border: none;
-            border-radius: 4px;
-            font-weight: 600;
-            transition: background-color 0.3s ease;
-            font-family: "Lato", "Noto Serif TC", sans-serif;
-            letter-spacing: 0.05em;
-        }
-        .btn-primary:hover { background-color: #a4432f; }
-
-        .btn-secondary {
-            background-color: transparent;
-            color: #456c6f;
-            border: 1.5px solid #456c6f;
-            padding: 11px 26px;
-            border-radius: 4px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            font-family: "Lato", "Noto Serif TC", sans-serif;
-            letter-spacing: 0.05em;
-        }
-        .btn-secondary:hover { background-color: #456c6f; color: #f7f5f0; }
-
-        /* 特效金黃按鈕 */
-        .btn-gold-breathing {
-            background: linear-gradient(135deg, #F3CA52, #D4AF37);
-            color: #1A1A1A;
-            font-weight: 700;
-            transition: transform 0.3s ease;
-        }
-        .btn-gold-breathing:hover {
-            transform: translateY(-2px) scale(1.02);
-            background: linear-gradient(135deg, #f7d66d, #e0bc45);
-        }
-
-        .card-culture {
-            background-color: #f7f5f0;
-            border: 1px solid #e0dbd1;
-            border-radius: 8px;
-            padding: 32px;
-            box-shadow: 0 4px 20px rgba(69, 108, 111, 0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-        .card-culture:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 30px rgba(69, 108, 111, 0.1);
-        }
-
-        .card-title { color: #456c6f; font-size: 1.35rem; margin-bottom: 12px; font-weight: 700; }
-        .card-text { color: #4a4a4a; font-size: 0.95rem; line-height: 1.8; }
-
-        .fade-in-up {
-            animation: fadeInUp 0.8s ease-out forwards;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-
-        /* Blog Card Styling */
-        .blog-card {
-            background: #fff;
-            border: 1px solid #e0dbd1;
-            border-radius: 8px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-        }
-        .blog-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 24px rgba(0,0,0,0.06);
-            border-color: #456c6f;
-        }
-        .blog-card-img-wrapper {
-            width: 100%;
-            padding-top: 56.25%; /* 16:9 Aspect Ratio */
-            position: relative;
-            background-color: #f0ede6;
-            overflow: hidden;
-        }
-        .blog-card-img {
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        .blog-card:hover .blog-card-img {
-            transform: scale(1.05);
-        }
-
-        @media (max-width: 768px) {
-            body { padding: 0; }
-            h1, .display-title { font-size: 2.2rem !important; line-height: 1.3; margin-bottom: 16px; }
-            h2 { font-size: 1.5rem !important; }
-            .card-container { display: flex; flex-direction: column; gap: 20px; }
-            .card-culture { padding: 24px; border-radius: 6px; }
-            .btn-primary { display: block; width: 100%; text-align: center; padding: 14px 0; font-size: 1.05rem; box-shadow: 0 4px 12px rgba(189, 82, 59, 0.2); }
-            .btn-secondary { display: block; width: 100%; text-align: center; margin-top: 12px; padding: 13px 0; }
-        }
-    </style>
-</head>
-
-<body class="relative min-h-screen flex flex-col selection:bg-brick selection:text-white">
-
-    <nav class="bg-teal sticky top-0 z-40 shadow-sm">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            
-            <div class="flex items-center">
-                <a href="https://www.ninedr.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:opacity-80 transition-opacity group" title="前往九色鹿集團官網">
-                    <span class="text-lg font-bold tracking-widest text-base font-['Noto_Serif_TC'] group-hover:text-white transition-colors">九色鹿</span>
-                </a>
-                <span class="mx-3 text-base/40">·</span>
-                <div class="flex items-center gap-2 cursor-pointer hover:opacity-80 transition-opacity group" onclick="switchView('home')" title="回鹿鳴首頁">
-                    <svg class="w-6 h-6 text-base group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                        <path d="M2 17l10 5 10-5"></path>
-                        <path d="M2 12l10 5 10-5"></path>
-                    </svg>
-                    <span class="text-xl font-bold tracking-widest text-base font-['Playfair_Display'] group-hover:text-white transition-colors">鹿鳴 <span class="font-normal text-base/80 group-hover:text-white/80">LuMing</span></span>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-4 md:gap-6">
-                <a href="#" onclick="switchView('story'); return false;" class="text-base/90 hover:text-white transition-colors text-sm tracking-wider font-semibold">品牌故事</a>
-                <a href="https://www.ninedr.com/luming/faq.html" class="hidden sm:block text-base/90 hover:text-white transition-colors text-sm tracking-wider font-semibold">常見問題 FAQ</a>
-            </div>
-        </div>
-    </nav>
-
-    <main class="flex-grow relative z-10">
-        
-        <div id="home-section" class="transition-opacity duration-300">
-            <section class="container mx-auto px-6 pt-32 pb-20 flex flex-col items-center text-center fade-in-up" style="animation-delay: 0.1s;">
-                <h1 class="sr-only">鹿鳴 LuMing ｜ 頂級商會與大型協會專屬的 LINE 輕量營運管理工具</h1>
-                <div class="flex items-center gap-3 mb-6">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#bd523b]"></span>
-                    <span class="!text-[#bd523b] font-semibold tracking-[0.2em] text-sm md:text-base">相聚，從優雅的款待開始</span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#bd523b]"></span>
-                </div>
-                <div class="display-title text-5xl md:text-6xl lg:text-7xl tracking-wider mb-6 leading-tight">
-                    LuMing 鹿鳴 
-                </div>
-                <h2 class="text-xl md:text-3xl text-teal font-medium tracking-wide mb-12">
-                    頂級社團專屬 LINE 輕量報名工具
-                </h2>
-                <p class="text-grayText text-base md:text-lg leading-relaxed mb-4 font-medium tracking-wide">
-                    最流暢的報名體驗。不用再用 LINE 記事本辛苦「+1」
-                </p>
-                <p class="text-grayText text-base md:text-lg leading-relaxed mb-12 font-medium tracking-wide">
-                    社團辦活動，原來可以這麼體面又輕鬆。
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 w-full sm:w-auto px-4 sm:px-0">
-                    <a href="https://line.me/R/ti/p/@305whcyz" target="_blank" rel="noopener noreferrer" class="btn-primary w-full sm:w-auto text-base text-center block">
-                        加入 LINE好友
-                    </a>
-                    <a href="#features" class="btn-secondary w-full sm:w-auto text-base text-center block !text-[#2c4a4e] border border-[#2c4a4e] hover:bg-[#2c4a4e] hover:!text-white transition-colors duration-300">
-                        輕鬆上手
-                    </a>
-                </div>
-            </section>
-
-            <section id="features" class="container mx-auto px-6 py-20 fade-in-up" style="animation-delay: 0.2s;">
-                <div class="text-center mb-16">
-                    <h2 class="display-title text-2xl md:text-3xl lg:text-4xl mb-4 leading-tight">
-                        用最安心的科技，成就最優雅的款待：<br>
-                        免留電話、不碰金流的雙無純粹設計
-                    </h2>
-                    <div class="w-12 h-0.5 bg-brick mx-auto"></div>
-                </div>
-                <div class="card-container grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-                    <div class="card-culture">
-                        <div class="w-12 h-12 bg-teal/10 rounded-full flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                        </div>
-                        <h3 class="card-title text-xl font-bold">5 秒優雅入席 ｜ 會員最貼心的 LINE 報名體驗</h3>
-                        <div class="bg-brick/5 border-l-2 border-brick p-3 mb-6">
-                            <p class="text-brick text-sm leading-relaxed font-medium">痛點直擊：別再讓繁瑣的制式表單，磨掉貴賓的出席熱情。</p>
-                        </div>
-                        <ul class="space-y-4 text-sm card-text flex-grow">
-                            <li class="flex items-start gap-2"><span class="text-brick mt-1 text-xs">✦</span> <div class="leading-relaxed"><strong>免下載 App：</strong>直接在 LINE 聊天室內一鍵開啟。</div></li>
-                            <li class="flex items-start gap-2"><span class="text-brick mt-1 text-xs">✦</span> <div class="leading-relaxed"><strong>免留手機號碼：</strong>不需綁定電話，保障社團成員絕對隱私。</div></li>
-                            <li class="flex items-start gap-2"><span class="text-brick mt-1 text-xs">✦</span> <div class="leading-relaxed"><strong>頂級視覺美學：</strong>告別冰冷問卷，襯托協會與商會的專屬格局。</div></li>
-                        </ul>
-                    </div>
-                    <div class="card-culture">
-                        <div class="w-12 h-12 bg-teal/10 rounded-full flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-                        </div>
-                        <h3 class="card-title text-xl font-bold">自動化行政管理 ｜ 告別記事本「+1」與手工對帳</h3>
-                        <div class="bg-brick/5 border-l-2 border-brick p-3 mb-6">
-                            <p class="text-brick text-sm leading-relaxed font-medium">痛點直擊：專業秘書的寶貴時間，不該浪費在雜亂的訊息校對中。</p>
-                        </div>
-                        <ul class="space-y-4 text-sm card-text flex-grow">
-                            <li class="flex items-start gap-2"><span class="text-brick mt-1 text-xs">✦</span> <div class="leading-relaxed"><strong>名單自動整合：</strong>報名資訊即時同步後台，出席人數一目了然。</div></li>
-                            <li class="flex items-start gap-2"><span class="text-brick mt-1 text-xs">✦</span> <div class="leading-relaxed"><strong>純粹數據統計：</strong>系統不涉及複雜金流，保留線下收付的彈性與信任。</div></li>
-                            <li class="flex items-start gap-2"><span class="text-brick mt-1 text-xs">✦</span> <div class="leading-relaxed"><strong>一鍵導出表格：</strong>後台隨時掌握最新名單，行政庶務化繁為簡。</div></li>
-                        </ul>
-                    </div>
-                    <div class="card-culture">
-                        <div class="w-12 h-12 bg-teal/10 rounded-full flex items-center justify-center mb-6">
-                            <svg class="w-6 h-6 text-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
-                        </div>
-                        <h3 class="card-title text-xl font-bold">點開行程列表 ｜ 即可查看已報名的活動，不錯過重要聚會</h3>
-                        <div class="bg-brick/5 border-l-2 border-brick p-3 mb-6">
-                            <p class="text-brick text-sm leading-relaxed font-medium">痛點直擊：商務人士行程繁忙，經常忘記活動時間或找不到活動地址。</p>
-                        </div>
-                        <ul class="space-y-4 text-sm card-text flex-grow">
-                            <li class="flex items-start gap-2"><span class="text-brick mt-1 text-xs">✦</span> <div class="leading-relaxed"><strong>自動帶入地圖導航：</strong>點擊地點一鍵啟動 Google 地圖導航。</div></li>
-                            <li class="flex items-start gap-2"><span class="text-brick mt-1 text-xs">✦</span> <div class="leading-relaxed"><strong>商務資訊隨行：</strong>活動時程與著裝規範 (Dress Code) 貼心隨身看。</div></li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <div id="story-section" class="hidden transition-opacity duration-300 container mx-auto px-6 py-12 md:py-20 fade-in-up">
-            <div class="max-w-4xl mx-auto">
-                <div class="flex items-center gap-2 text-sm text-grayText mb-8">
-                    <a href="#" onclick="switchView('home'); return false;" class="hover:text-teal transition-colors">首頁</a>
-                    <span>/</span>
-                    <span class="text-teal font-semibold">品牌故事</span>
-                </div>
-                <div class="bg-white border border-grayBorder p-8 md:p-12 rounded-xl shadow-[0_4px_20px_rgba(69,108,111,0.03)]">
-                    <div class="text-center mb-10">
-                        <span class="text-brick font-semibold tracking-[0.2em] text-sm mb-3 block">品牌故事</span>
-                        <h1 class="display-title text-2xl md:text-3xl mb-4 leading-tight">從繁雜行政，到流暢的商務鏈結</h1>
-                        <div class="w-12 h-0.5 bg-teal mx-auto"></div>
-                    </div>
-                    <div class="space-y-10 text-grayText leading-loose md:text-lg font-medium">
-                        <div>
-                            <h3 class="text-xl font-bold text-teal mb-3 font-['Noto_Serif_TC'] flex items-center gap-2">
-                                <span class="w-1.5 h-1.5 rounded-full bg-brick"></span>
-                                高效的對接，來自最流暢的幕後支援
-                            </h3>
-                            <p class="text-[0.95em]">在各大發展協會與商務社團裡，每一次的聚會與年度盛事，都流動著跨領域的合作火花與重要商機。然而，這些組織的幕後行政，卻往往耗費了大量人力：專業秘書與核心幹部的寶貴時間，不該被消耗在這些破碎、低效且容易出錯的庶務上。</p>
-                        </div>
-                        <div class="bg-base p-6 md:p-8 rounded-lg border-l-4 border-teal shadow-inner">
-                            <h3 class="text-xl font-bold text-teal mb-4 font-['Noto_Serif_TC']">
-                                為商務社團而生，讓核心幹部優雅款待
-                            </h3>
-                            <p class="mb-4 text-[0.95em]">於是，九色鹿打造了「鹿鳴」這套數位營運系統。我們將「直覺的視覺體驗」與「深度的社團行政邏輯」完美結合。全部在用戶最熟悉的 LINE 介面中流暢完成。</p>
-                            <p class="mb-6 text-[0.95em]">鹿鳴不只是減輕行政負擔的工具，更是協助社團實現數位轉型、流暢整合資源的幕後推手。</p>
-                            <p class="text-brick font-bold text-lg border-b border-brick/20 pb-1 inline-block">
-                                讓主辦方放下瑣事、專注款待；讓與會夥伴感受專業、高效鏈結。
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-    </main>
-
-    <footer class="bg-teal text-base py-12 border-t border-tealDark">
-        <div class="container mx-auto px-6 flex flex-col items-center justify-center gap-6">
-            <div class="flex items-center gap-2 mb-2">
-                <svg class="w-5 h-5 text-base/70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                    <path d="M2 17l10 5 10-5"></path>
-                    <path d="M2 12l10 5 10-5"></path>
-                </svg>
-                <span class="text-lg font-bold tracking-widest text-base/70 font-['Playfair_Display']">鹿鳴 LuMing</span>
-            </div>
-            
-            <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-4 text-sm font-medium">
-                <a href="https://line.me/R/ti/p/@305whcyz" target="_blank" rel="noopener noreferrer" class="hover:text-brick transition-colors">官方客服</a>
-                <span class="w-1 h-1 rounded-full bg-base/30"></span>
-                <button onclick="toggleModal('privacyModal')" class="hover:text-brick transition-colors focus:outline-none">隱私權政策</button>
-                <span class="w-1 h-1 rounded-full bg-base/30"></span>
-                <button onclick="toggleModal('tosModal')" class="hover:text-brick transition-colors focus:outline-none">服務條款</button>
-            </div>
-            
-            <div class="text-base/50 text-xs tracking-wider mt-4">
-                © 2026 九色鹿有限公司 ninedr.Co.Ltd All rights reserved.
-            </div>
-        </div>
-    </footer>
-
-    <div id="tosModal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 px-4">
-        <div class="absolute inset-0 bg-grayDark/70 backdrop-blur-sm" onclick="toggleModal('tosModal')"></div>
-        <div class="relative w-full max-w-4xl max-h-[85vh] bg-base border border-grayBorder rounded-lg shadow-2xl flex flex-col transform scale-95 transition-transform duration-300" id="tosModalContent">
-            <div class="flex justify-between items-center p-6 border-b border-grayBorder">
-                <h2 class="text-xl font-bold text-teal tracking-wider font-['Noto_Serif_TC']">鹿鳴 LuMing 使用條款</h2>
-                <button onclick="toggleModal('tosModal')" class="text-grayText hover:text-brick transition-colors focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
-            </div>
-            <div class="p-6 md:p-8 overflow-y-auto text-sm text-grayText leading-loose space-y-8 scroll-smooth">
-                <p>歡迎使用「鹿鳴 LuMing」（以下簡稱本系統/平台方）。本服務使用條款（以下簡稱本條款）旨在規範服務提供者與建立活動之主辦單位（以下簡稱用戶/主辦方）之間的權利與義務。當您開始使用本系統，即視為您已充分閱讀、理解並同意本條款之所有內容。</p>
-
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">第一條：會員個人資料保護與所有權歸屬</h3>
-                    <div class="space-y-3">
-                        <p><strong>1.1 資料所有權歸屬：</strong> 用戶透過本系統蒐集、儲存、處理之其所屬會員、與會貴賓之個人資料、出席紀錄及行政數據，其所有權與一切相關權益完全歸屬於主辦方所有。</p>
-                        <p><strong>1.2 平台方之個資處理限制與範圍：</strong> 平台方僅受主辦方之委託，提供系統技術與資料處理服務。本系統承諾採取合理之安全技術保護數據，未經主辦方授權，不得將此數據用於非本服務範疇之商業用途。</p>
-                        <p><strong>1.3 資料保存期限與免責：</strong> 為優化系統效能與維護資料安全，本系統免費提供活動結束後 3 天之行政數據保存。主辦方了解並同意應於該期限內自行透過後台導出數據存檔，逾期系統將啟動自動化排程徹底清除該場活動之歷史紀錄，平台方不負任何保管、損害賠償或復原之責。</p>
-                    </div>
-                </section>
-                
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">第二條：行政自動化與數據準確性免責聲明</h3>
-                    <div class="space-y-3">
-                        <p><strong>2.1 數據來源與系統依賴性：</strong> 本系統所提供之行政自動化功能，係完全依據主辦方及報名用戶所輸入之原始數據進行程式運算。</p>
-                        <p><strong>2.2 數據準確性免責：</strong> 平台方僅確保系統運算邏輯之正確性，若因主辦方設定錯誤、與會貴賓輸入不實、或第三方硬體環境異常導致報名數據有誤，平台方不承擔任何法律與經濟賠償責任。</p>
-                    </div>
-                </section>
-                
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">第三條：第三方平台（LINE 生態系）與不可抗力免責</h3>
-                    <div class="space-y-3">
-                        <p><strong>3.1 外部平台依賴說明：</strong> 本系統之數位報名與行政營運工具，係深度建立並運行於第三方通訊平台「LINE」（包含但不限於 LIFF 框架、LINE 官方帳號）生態系之上。</p>
-                        <p><strong>3.2 第三方平台異常免責：</strong> 若因 LINE 平台政策變更、系統維護、伺服器突發性故障、API 接口停用或功能限制，導致本系統無法正常運作、連線中斷或數據延遲，皆屬不可歸責於平台方之事由，平台方不負任何法律責任。</p>
-                        <p><strong>3.3 不可抗力與天災人禍免責：</strong> 諸如天災（颱風、地震、海嘯、水災等）、人禍（戰爭、暴動、罷工等）、政府法令變更、國際通訊網路中斷、大規模駭客攻擊或惡意病毒突襲等不可抗力之事由，導致本系統服務中斷、暫停或數據遺失，平台方對用戶或任何第三方不承擔任何補償或損害賠償義務。</p>
-                    </div>
-                </section>
-                
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">第四條：本系統無金流服務與費用爭議隔離</h3>
-                    <div class="space-y-3">
-                        <p><strong>4.1 無金流服務聲明：</strong> 本系統定位為純粹之行政報名與數據統計工具，不具備亦不提供任何線上金流代收服務。</p>
-                        <p><strong>4.2 費用爭議隔離：</strong> 主辦方與其會員或貴賓間之任何活動費用收付（如報名費、年費、聚餐費等），均維持線下信任收付或其他外部渠道處理。本系統無義務介入、經手或保管任何活動金流。若雙方發生金流、退費或款項詐騙等爭議，應由主辦方與利害關係人自行解決，概與平台方無涉。</p>
-                    </div>
-                </section>
-
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">第五條：內容審查、素材授權與違反善良風俗規範</h3>
-                    <div class="space-y-3">
-                        <p><strong>5.1 素材合法性擔保：</strong> 主辦方使用本系統上傳之任何文案、活動主視覺、圖片、商標或素材，主辦方須保證已取得合法授權，絕無侵害他人著作權、商標權或其他智慧財產權。若有侵權情事，主辦方應自負全責。</p>
-                        <p><strong>5.2 禁止違法與違反善良風俗內容：</strong> 主辦方利用本系統建立之活動內容，嚴禁包含色情、賭博、暴力、非法吸金、詐欺、政治敏感、歧視、或任何違反法律與社會善良風俗之資訊與連結。</p>
-                        <p><strong>5.3 平台方之終止處置權：</strong> 平台方保有系統內容之最終審查權。若經檢舉或平台方發現活動內容涉嫌違反善良風俗、違法或侵權，平台方有權不經事前通知，直接關閉該活動頁面、刪除相關素材，甚至終止該主辦方之使用權限，主辦方不得因此要求任何賠償。</p>
-                    </div>
-                </section>
-            </div>
-            <div class="p-6 border-t border-grayBorder text-right">
-                <button onclick="toggleModal('tosModal')" class="btn-primary">我已了解</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="privacyModal" class="fixed inset-0 z-50 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 px-4">
-        <div class="absolute inset-0 bg-grayDark/70 backdrop-blur-sm" onclick="toggleModal('privacyModal')"></div>
-        <div class="relative w-full max-w-4xl max-h-[85vh] bg-base border border-grayBorder rounded-lg shadow-2xl flex flex-col transform scale-95 transition-transform duration-300" id="privacyModalContent">
-            <div class="flex justify-between items-center p-6 border-b border-grayBorder">
-                <h2 class="text-xl font-bold text-teal tracking-wider font-['Noto_Serif_TC']">鹿鳴 LuMing 隱私權政策</h2>
-                <button onclick="toggleModal('privacyModal')" class="text-grayText hover:text-brick transition-colors focus:outline-none">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
-            </div>
-            <div class="p-6 md:p-8 overflow-y-auto text-sm text-grayText leading-loose space-y-6 scroll-smooth">
-                <p>歡迎使用「鹿鳴 LuMing」（以下簡稱本服務）。本服務專為商會與協會提供輕量營運管理工具。為了保障您的權益及高階隱私，請詳細閱讀本隱私權保護政策：</p>
-                
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">1. 個人資料的收集與授權</h3>
-                    <p class="mb-2">本服務基於 LINE 前端框架（LIFF）技術開發，我們尊重並承諾保護您的個人隱私：</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li><strong>LINE 帳號授權：</strong>當您點擊使用或登入本服務時，我們會透過 LINE 官方授權機制獲取您的 LINE 顯示名稱、頭像、以及不具唯一識別性的內部識別碼（User ID）。此資訊僅用於提供您流暢的個人化介面與登入體驗。</li>
-                        <li><strong>活動報名資訊：</strong>當您參與或舉辦商會活動時，本服務絕不主動強迫您留下手機號碼、身分證字號等高度敏感個資。所有活動報名欄位均由該活動主辦單位自行設定與管理。</li>
-                    </ul>
-                </section>
-                
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">2. 資料的使用方式</h3>
-                    <p class="mb-2">我們收集的有限資料僅用於以下用途：</p>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li>辦理、統計與優化您所參與或舉辦的商會活動名單。</li>
-                        <li>提供本服務系統的技術維護、功能優化與客戶支援。</li>
-                    </ul>
-                </section>
-                
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">3. 金流與隱私安全</h3>
-                    <ul class="list-disc pl-5 space-y-1">
-                        <li><strong>純行政統計：</strong>本服務不串接、不經手、亦不儲存任何線上金流、信用卡或銀行帳戶資訊。所有活動費用均維持線下信任收付，確保您的資產與隱私絕對安全。</li>
-                        <li><strong>資料第三方串接：</strong>本服務絕不會將您的個人資料販售、交換、或出租給任何無關的第三方。</li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">4. 資料安全與退出權利</h3>
-                    <div class="space-y-2">
-                        <p>我們採用業界標準的安全防護措施，保護儲存於雲端後台的系統資料。</p>
-                        <p>您可以隨時透過 LINE 應用程式中的「設定」 > 「連動中的應用程式」，取消對「鹿鳴 LuMing」的授權，系統將即刻停止讀取您的 LINE 個人檔案。</p>
-                    </div>
-                </section>
-
-                <section>
-                    <h3 class="text-teal font-bold text-base mb-2">5. 政策之修訂</h3>
-                    <p>本隱私權政策將因應法規與服務內容的調整隨時進行修正，修正後的條款將直接更新於本網頁，恕不另行個別通知。</p>
-                </section>
-            </div>
-            <div class="p-6 border-t border-grayBorder text-right">
-                <button onclick="toggleModal('privacyModal')" class="btn-primary">我已了解</button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function toggleModal(modalID) {
-            const modal = document.getElementById(modalID);
-            const content = document.getElementById(modalID + 'Content');
-            
-            if (modal.classList.contains('opacity-0')) {
-                modal.classList.remove('opacity-0', 'pointer-events-none');
-                content.classList.remove('scale-95');
-                content.classList.add('scale-100');
-                document.body.style.overflow = 'hidden';
-            } else {
-                modal.classList.add('opacity-0', 'pointer-events-none');
-                content.classList.remove('scale-100');
-                content.classList.add('scale-95');
-                document.body.style.overflow = 'auto';
-            }
-        }
-
-        function switchView(view) {
-            const home = document.getElementById('home-section');
-            const story = document.getElementById('story-section');
-            
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            
-            setTimeout(() => {
-                // 先將所有分頁隱藏
-                if(home) home.classList.add('hidden');
-                if(story) story.classList.add('hidden');
-                
-                // 根據參數顯示對應的分頁
-                if (view === 'story') {
-                    if(story) story.classList.remove('hidden');
-                } else {
-                    if(home) home.classList.remove('hidden');
-                }
-            }, 100);
-        }
-    </script>
-</body>
-</html>
+<!doctype html><html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>鹿鳴 LuMing｜社團例會報名與名單交接</title><meta name="description" content="用一場社團例會試試多人報名、同行者選餐、餐數更新與司儀唱名。收到 LINE 邀請的會員請從主辦方連結報名。">
+<meta name="robots" content="index, follow"><meta name="theme-color" content="#0B3742">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="鹿鳴 LuMing">
+<meta property="og:title" content="鹿鳴 LuMing｜社團例會報名與名單交接"><meta property="og:description" content="用一場社團例會試試多人報名、同行者選餐、餐數更新與司儀唱名。收到 LINE 邀請的會員請從主辦方連結報名。"><meta property="og:image" content="https://www.ninedr.com/luming/assets/gathering-share.jpg">
+<link rel="icon" href="logos/symbol.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/main.css"><script defer src="assets/main.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "鹿鳴 LuMing｜社團例會報名與名單交接", "description": "試用多人報名、同行者選餐、餐數更新與司儀唱名。", "inLanguage": "zh-Hant-TW", "url": "https://www.ninedr.com/luming/", "image": "https://www.ninedr.com/luming/assets/gathering-share.jpg", "publisher": {"@type": "Organization", "name": "九色鹿有限公司", "url": "https://www.ninedr.com/"}}</script><link rel="canonical" href="https://www.ninedr.com/luming/"><meta property="og:url" content="https://www.ninedr.com/luming/"><meta name="referrer" content="no-referrer"><meta name="twitter:card" content="summary_large_image"><meta property="og:image:alt" content="鹿鳴社團例會，來賓在報到桌前相聚"><script defer src="assets/measure.js"></script>
+</head><body id="home-section">
+<a class="skip" href="#main">跳到主要內容</a>
+<header><div class="wrap top">
+<a class="logo" href="#home-section"><img class="mainlogo" width="184" height="40" src="logos/LuMing-A.svg" alt="鹿鳴 LuMing"></a>
+<nav id="nav" aria-label="主要選單"><a href="#features">如何使用</a><a href="#templates">活動模板</a><a href="#story-section">品牌故事</a><a href="faq.html" >常見問題</a><button class="mobile" data-open="invite">我收到邀請</button></nav>
+<div class="headact"><button class="link" data-open="invite">我收到邀請</button><button class="btn small" data-open="contact"><svg aria-hidden="true" class="icon chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9.5 8.1 0 0 1-4 7l-5 3v-2a9.5 8.1 0 1 1 9-8Z"/><path d="M8 11h.1m4 0h.1m4 0h.1" stroke-width="2.6"/></svg>主辦洽詢</button>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><svg aria-hidden="true" class="icon menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+</div></header>
+<main id="main">
+<section class="hero">
+<div class="heroart"><svg class="hills" width="900" height="190" viewBox="0 0 900 190" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".9"><path d="M-5 14 C165 -27 310 151 522 93 S780 51 939 116"/><path d="M-5 20 C165 -23 310 156 522 98 S780 54 939 120"/><path d="M-5 26 C165 -19 310 161 522 103 S780 57 939 124"/><path d="M-5 32 C165 -15 310 166 522 108 S780 60 939 128"/><path d="M-5 38 C165 -11 310 171 522 113 S780 63 939 132"/><path d="M-5 44 C165 -7 310 176 522 118 S780 66 939 136"/><path d="M-5 50 C165 -3 310 181 522 123 S780 69 939 140"/><path d="M-5 56 C165 1 310 186 522 128 S780 72 939 144"/><path d="M-5 62 C165 5 310 191 522 133 S780 75 939 148"/><path d="M-5 68 C165 9 310 196 522 138 S780 78 939 152"/><path d="M-5 74 C165 13 310 201 522 143 S780 81 939 156"/><path d="M-5 80 C165 17 310 206 522 148 S780 84 939 160"/><path d="M-5 86 C165 21 310 211 522 153 S780 87 939 164"/><path d="M-5 92 C165 25 310 216 522 158 S780 90 939 168"/><path d="M-5 98 C165 29 310 221 522 163 S780 93 939 172"/><path d="M-5 104 C165 33 310 226 522 168 S780 96 939 176"/><path d="M-5 110 C165 37 310 231 522 173 S780 99 939 180"/><path d="M-5 116 C165 41 310 236 522 178 S780 102 939 184"/><path d="M-5 122 C165 45 310 241 522 183 S780 105 939 188"/><path d="M-5 128 C165 49 310 246 522 188 S780 108 939 192"/><path d="M-5 134 C165 53 310 251 522 193 S780 111 939 196"/></svg></div>
+<div class="wrap gridhero">
+<div class="intro"><div class="kicker">商協會與社團的例會報名工具</div>
+<h1>把時間留給相聚，<br><em>讓鹿鳴整理名單。</em></h1>
+<p>一次登記同行者、餐別與唱名稱謂。有人臨時改行程，秘書處只要修改一筆報名，就能更新餐數與司儀唱名表。</p>
+<div class="buttons"><a class="btn" href="demo.html"><svg aria-hidden="true" class="icon calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 15l3 3 5-5"/></svg>試一場例會</a><a class="btn light" href="#features">看看怎麼改單</a></div>
+<small>僅供試填，不會送出正式報名。<a class="plain" href="trial.html">查看社團體驗任務</a></small>
+</div>
+<div class="visual"><div class="solar"></div><div class="frame"><img src="assets/gathering.webp" alt="社團成員在聚會現場一起查看手機的情境示意" width="1536" height="1024" fetchpriority="high"></div>
+<div class="mini"><div class="tick"><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg></div><div><strong>報名成功 · 3 位</strong><small>遠山交流會　2 葷 1 素</small></div><span>示範</span></div></div>
+</div></section>
+<section id="features" class="play zone"><div class="wrap pair">
+<div class="explainer"><div class="kicker">互動示範</div>
+<h2>少一位同行者，<br>餐數怎麼改？</h2>
+<p>林理事替自己和兩位同行者報名，其中一位吃素。試著取消這一位，再比較餐廳和司儀各自看到的內容。</p>
+<div class="actionline"><button class="btn" id="toggle"><svg aria-hidden="true" class="icon edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m13 6 5 5M4 15 16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Z"/></svg><span>取消 1 位素食同行者</span></button></div>
+<p id="effect" role="status" class="sm">目前這筆報名有 3 位，含 2 份葷食、1 份素食。</p>
+</div>
+<div class="ticket">
+<div class="paperhead"><div><span class="tag">示範活動</span><h3>遠山交流會 · 1 月例會</h3></div><span class="version" id="version">V01</span></div>
+<div class="pairbtn" aria-label="選擇交接單"><button id="cater" aria-pressed="true"><svg aria-hidden="true" class="icon file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H5V3h2m6 0v6h6m-10 4h6m-6 4h5"/></svg>餐廳聯</button><button id="speaker" aria-pressed="false"><svg aria-hidden="true" class="icon mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 10a7 8 0 0 0 14 0m-7 8v4m-4 0h8"/></svg>司儀聯</button></div>
+<div aria-live="polite" id="summary"></div>
+<div class="rule"></div>
+<div class="ticketbase"><span>已含其他會員的 28 席</span><a class="plain" href="demo.html">開啟完整試用</a></div>
+</div></div></section>
+<section class="styles zone" id="templates"><div class="wrap">
+<div class="stylesintro"><div><div class="kicker">活動模板</div><h2>為每一場聚會選擇合適的風格</h2></div>
+<p>從日常例會到年度授證，建立活動時就能挑選配色。主辦方可自訂活動名稱，每一款都保留鹿鳴標誌。</p></div>
+<div class="stylegrid"><div id="choices"><button type="button" data-tpl="a" aria-pressed="true" aria-controls="sample" class="pick a"><span>A</span><strong>山光青綠</strong><small>例會與聯誼</small><i><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg></i></button><button type="button" data-tpl="b" aria-pressed="false" aria-controls="sample" class="pick b"><span>B</span><strong>典雅酒紅</strong><small>授證與交接</small><i><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg></i></button><button type="button" data-tpl="c" aria-pressed="false" aria-controls="sample" class="pick c"><span>C</span><strong>活力鈷藍</strong><small>論壇與交流</small><i><svg aria-hidden="true" class="icon check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 5 5L20 6"/></svg></i></button></div>
+<div id="sample" class="a">
+<div class="mocktop"><img class="mainlogo" width="184" height="40" src="logos/LuMing-A.svg" alt="鹿鳴 LuMing"><span>活動預覽</span></div>
+<div class="mockhero"><svg class="echo" viewBox="0 0 590 188" aria-hidden="true">
+ <defs>
+  <linearGradient id="haze" gradientUnits="userSpaceOnUse" x1="0" x2="950"><stop stop-color="#0B3742"/><stop offset=".34" stop-color="#0B3742" stop-opacity="0"/><stop offset=".64" stop-color="#0B3742" stop-opacity="0"/><stop offset=".88" stop-color="#0B3742"/></linearGradient>
+  <clipPath id="sky"><path d="M0 0H950V188H0Z"/></clipPath>
+ </defs>
+ <g clip-path="url(#sky)">
+  <g class="halo" transform="translate(466 79)" fill="none" stroke="#639D99" stroke-opacity=".43"><circle r="52"/><circle r="65"/><circle r="78"/><circle r="91"/><circle r="104"/><circle r="117"/><circle r="130"/><circle r="143"/><circle r="156"/><circle r="169"/><circle r="182"/><circle r="195"/><circle r="208"/><circle r="221"/><circle r="234"/><circle r="247"/><circle r="260"/><circle r="273"/><circle r="286"/><circle r="299"/><circle r="312"/><circle r="325"/><circle r="338"/><circle r="351"/><circle r="364"/><circle r="377"/><circle r="390"/><circle r="403"/><circle r="416"/><circle r="429"/></g>
+  <circle class="sun" cx="466" cy="79" r="27" fill="#F2AD48"/>
+  <g class="terrain"><circle cx="297" cy="389" r="278" fill="#0B3742"/>
+  <g transform="translate(297 389)" fill="none" stroke="#538F8B" stroke-opacity=".85"><circle r="45"/><circle r="56"/><circle r="67"/><circle r="78"/><circle r="89"/><circle r="100"/><circle r="111"/><circle r="122"/><circle r="133"/><circle r="144"/><circle r="155"/><circle r="166"/><circle r="177"/><circle r="188"/><circle r="199"/><circle r="210"/><circle r="221"/><circle r="232"/><circle r="243"/><circle r="254"/><circle r="265"/><circle r="276"/></g>
+  <circle cx="603" cy="371" r="277" fill="#0B3742"/>
+  <g transform="translate(603 371)" fill="none" stroke="#85BDB3" stroke-opacity=".78"><circle r="45"/><circle r="56"/><circle r="67"/><circle r="78"/><circle r="89"/><circle r="100"/><circle r="111"/><circle r="122"/><circle r="133"/><circle r="144"/><circle r="155"/><circle r="166"/><circle r="177"/><circle r="188"/><circle r="199"/><circle r="210"/><circle r="221"/><circle r="232"/><circle r="243"/><circle r="254"/><circle r="265"/><circle r="276"/></g>
+  </g><path class="blur" d="M0 0H950V188H0Z" fill="url(#haze)"/>
+ </g>
+</svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 220" aria-hidden="true" class="royal deco"><g opacity=".21" fill="none" stroke="#EBBE79"><path d="M66 124H185L215 94H273L326 45M565 87H600" stroke-width=".8"/><path d="M72 120H191L221 90H279L332 45M562 83H600" stroke-width=".8"/><path d="M78 116H197L227 86H285L338 45M559 79H600" stroke-width=".8"/><path d="M84 112H203L233 82H291L344 45M556 75H600" stroke-width=".8"/><path d="M90 108H209L239 78H297L350 45M553 71H600" stroke-width=".8"/><path d="M96 104H215L245 74H303L356 45M550 67H600" stroke-width=".8"/></g><g transform="translate(422 196)"><g fill="none" stroke="#E6BE78" stroke-linejoin="round"><g transform="rotate(-70)"><path d="M0 0L-9.3 -106L0 -119L9.3 -106Z" fill="#CA8744" fill-opacity=".08" stroke-width="1.15"/><path d="M0 -6V-119L9.3 -106Z" fill="#FFDA92" fill-opacity=".16" stroke="none"/><path d="M-9.3 -106L0 -119L9.3 -106L0 -98Z" fill="#E6BE78" fill-opacity=".86" stroke-width=".9"/><path d="M-1 -27L-5.3 -89L0 -97L5.3 -89L1 -27M0 -81V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(-60)"><path d="M0 0L-10.6 -121L0 -134L10.6 -121Z" fill="#FFDA92" fill-opacity=".14" stroke-width="1.15"/><path d="M0 -6V-134L10.6 -121Z" fill="#CA8744" fill-opacity=".11" stroke="none"/><path d="M-10.6 -121L0 -134L10.6 -121L0 -113Z" fill="#E6BE78" fill-opacity=".29" stroke-width=".9"/><path d="M-1 -27L-6.6 -104L0 -112L6.6 -104L1 -27M0 -96V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(-50)"><path d="M0 0L-10.5 -120L0 -133L10.5 -120Z" fill="#CA8744" fill-opacity=".08" stroke-width="1.15"/><path d="M0 -6V-133L10.5 -120Z" fill="#FFDA92" fill-opacity=".16" stroke="none"/><path d="M-10.5 -120L0 -133L10.5 -120L0 -112Z" fill="#E6BE78" fill-opacity=".86" stroke-width=".9"/><path d="M-1 -27L-6.5 -103L0 -111L6.5 -103L1 -27M0 -95V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(-40)"><path d="M0 0L-11.8 -135L0 -148L11.8 -135Z" fill="#FFDA92" fill-opacity=".14" stroke-width="1.15"/><path d="M0 -6V-148L11.8 -135Z" fill="#CA8744" fill-opacity=".11" stroke="none"/><path d="M-11.8 -135L0 -148L11.8 -135L0 -127Z" fill="#E6BE78" fill-opacity=".29" stroke-width=".9"/><path d="M-1 -27L-7.8 -118L0 -126L7.8 -118L1 -27M0 -110V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(-30)"><path d="M0 0L-11.7 -134L0 -147L11.7 -134Z" fill="#CA8744" fill-opacity=".08" stroke-width="1.15"/><path d="M0 -6V-147L11.7 -134Z" fill="#FFDA92" fill-opacity=".16" stroke="none"/><path d="M-11.7 -134L0 -147L11.7 -134L0 -126Z" fill="#E6BE78" fill-opacity=".86" stroke-width=".9"/><path d="M-1 -27L-7.7 -117L0 -125L7.7 -117L1 -27M0 -109V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(-20)"><path d="M0 0L-13 -149L0 -162L13 -149Z" fill="#FFDA92" fill-opacity=".14" stroke-width="1.15"/><path d="M0 -6V-162L13 -149Z" fill="#CA8744" fill-opacity=".11" stroke="none"/><path d="M-13 -149L0 -162L13 -149L0 -141Z" fill="#E6BE78" fill-opacity=".29" stroke-width=".9"/><path d="M-1 -27L-9.0 -132L0 -140L9.0 -132L1 -27M0 -124V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(-10)"><path d="M0 0L-12.9 -148L0 -161L12.9 -148Z" fill="#CA8744" fill-opacity=".08" stroke-width="1.15"/><path d="M0 -6V-161L12.9 -148Z" fill="#FFDA92" fill-opacity=".16" stroke="none"/><path d="M-12.9 -148L0 -161L12.9 -148L0 -140Z" fill="#E6BE78" fill-opacity=".86" stroke-width=".9"/><path d="M-1 -27L-8.9 -131L0 -139L8.9 -131L1 -27M0 -123V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(0)"><path d="M0 0L-14.3 -163L0 -176L14.3 -163Z" fill="#FFDA92" fill-opacity=".14" stroke-width="1.15"/><path d="M0 -6V-176L14.3 -163Z" fill="#CA8744" fill-opacity=".11" stroke="none"/><path d="M-14.3 -163L0 -176L14.3 -163L0 -155Z" fill="#E6BE78" fill-opacity=".29" stroke-width=".9"/><path d="M-1 -27L-10.3 -146L0 -154L10.3 -146L1 -27M0 -138V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(10)"><path d="M0 0L-12.9 -148L0 -161L12.9 -148Z" fill="#CA8744" fill-opacity=".08" stroke-width="1.15"/><path d="M0 -6V-161L12.9 -148Z" fill="#FFDA92" fill-opacity=".16" stroke="none"/><path d="M-12.9 -148L0 -161L12.9 -148L0 -140Z" fill="#E6BE78" fill-opacity=".86" stroke-width=".9"/><path d="M-1 -27L-8.9 -131L0 -139L8.9 -131L1 -27M0 -123V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(20)"><path d="M0 0L-13 -149L0 -162L13 -149Z" fill="#FFDA92" fill-opacity=".14" stroke-width="1.15"/><path d="M0 -6V-162L13 -149Z" fill="#CA8744" fill-opacity=".11" stroke="none"/><path d="M-13 -149L0 -162L13 -149L0 -141Z" fill="#E6BE78" fill-opacity=".29" stroke-width=".9"/><path d="M-1 -27L-9.0 -132L0 -140L9.0 -132L1 -27M0 -124V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(30)"><path d="M0 0L-11.7 -134L0 -147L11.7 -134Z" fill="#CA8744" fill-opacity=".08" stroke-width="1.15"/><path d="M0 -6V-147L11.7 -134Z" fill="#FFDA92" fill-opacity=".16" stroke="none"/><path d="M-11.7 -134L0 -147L11.7 -134L0 -126Z" fill="#E6BE78" fill-opacity=".86" stroke-width=".9"/><path d="M-1 -27L-7.7 -117L0 -125L7.7 -117L1 -27M0 -109V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(40)"><path d="M0 0L-11.8 -135L0 -148L11.8 -135Z" fill="#FFDA92" fill-opacity=".14" stroke-width="1.15"/><path d="M0 -6V-148L11.8 -135Z" fill="#CA8744" fill-opacity=".11" stroke="none"/><path d="M-11.8 -135L0 -148L11.8 -135L0 -127Z" fill="#E6BE78" fill-opacity=".29" stroke-width=".9"/><path d="M-1 -27L-7.8 -118L0 -126L7.8 -118L1 -27M0 -110V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(50)"><path d="M0 0L-10.5 -120L0 -133L10.5 -120Z" fill="#CA8744" fill-opacity=".08" stroke-width="1.15"/><path d="M0 -6V-133L10.5 -120Z" fill="#FFDA92" fill-opacity=".16" stroke="none"/><path d="M-10.5 -120L0 -133L10.5 -120L0 -112Z" fill="#E6BE78" fill-opacity=".86" stroke-width=".9"/><path d="M-1 -27L-6.5 -103L0 -111L6.5 -103L1 -27M0 -95V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(60)"><path d="M0 0L-10.6 -121L0 -134L10.6 -121Z" fill="#FFDA92" fill-opacity=".14" stroke-width="1.15"/><path d="M0 -6V-134L10.6 -121Z" fill="#CA8744" fill-opacity=".11" stroke="none"/><path d="M-10.6 -121L0 -134L10.6 -121L0 -113Z" fill="#E6BE78" fill-opacity=".29" stroke-width=".9"/><path d="M-1 -27L-6.6 -104L0 -112L6.6 -104L1 -27M0 -96V-41" stroke-width=".75" opacity=".86"/></g><g transform="rotate(70)"><path d="M0 0L-9.3 -106L0 -119L9.3 -106Z" fill="#CA8744" fill-opacity=".08" stroke-width="1.15"/><path d="M0 -6V-119L9.3 -106Z" fill="#FFDA92" fill-opacity=".16" stroke="none"/><path d="M-9.3 -106L0 -119L9.3 -106L0 -98Z" fill="#E6BE78" fill-opacity=".86" stroke-width=".9"/><path d="M-1 -27L-5.3 -89L0 -97L5.3 -89L1 -27M0 -81V-41" stroke-width=".75" opacity=".86"/></g><path d="M-55 -15L-32 -35L-25 -32L0 -58L25 -32L32 -35L55 -15L0 0Z" fill="#59162C" stroke-width="1.45"/><path d="M-42 -15L-29 -26L-22 -24L0 -47L22 -24L29 -26L42 -15L0 -4Z" fill="none" stroke-width=".95"/><path d="M-9 -21L0 -39L9 -21L0 -4Z" fill="#E6BE78" stroke-width=".75"/><path d="M0 -39L9 -21L0 -4Z" fill="#956235" stroke="none"/></g></g><g opacity=".57" fill="none" stroke="#EBBE79"><path d="M26 191H373L388 176L404 192L422 210L456 176L471 191H608" stroke-width="1.15"/><path d="M104 197H380L388 189L408 209M436 209L456 189L464 197H600M168 185H368L381 172M463 172L476 185H554" stroke-width=".8"/><path d="M53 191L68 187L83 191L68 195ZM127 191L132 188L137 191L132 194ZM593 191L598 188L603 191L598 194Z" fill="#EBBE79"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 705 220" aria-hidden="true" class="flight deco"><path d="M-20 220L214 134L309 220Z" fill="#D8E5FF"/><path d="M39 220L309 86L248 220Z" fill="#B5CBFF"/><path d="M135 220L309 86L341 220Z" fill="#E4EAFF"/><path d="M267 220L530 91L675 220Z" fill="#A7C0FF"/><path d="M399 220L719 1L1090 220Z" fill="#9AB4FF"/><path d="M465 220L838 -15L1230 -15V220Z" fill="#4266F1"/><path d="M507 220L865 38L1260 11V220Z" fill="#1B3AC7"/><path d="M576 220L803 140L1090 220Z" fill="#FF6746"/><path d="M72 135L243 51M160 101L287 39M423 43L497 6" fill="none" stroke="#91ACF0" stroke-width="1.2"/><g stroke="none"><path d="M201 190L358 55L366 101Z" fill="#90AFFF"/><path d="M358 55L423 155L366 101Z" fill="#436BFC"/><path d="M213 208L477 13L383 125Z" fill="#325FFF"/><path d="M213 208L383 125L353 120Z" fill="#234BED"/><path d="M477 13L383 125L418 163Z" fill="#1437BD"/><path d="M418 163L477 13L519 95Z" fill="#2849E5"/><path d="M477 13L519 95L551 63Z" fill="#FF6746"/><path d="M332 199L579 49L454 175Z" fill="#739BFF"/><path d="M332 199L579 49L421 162Z" fill="#436CFA"/><path d="M579 49L454 175L529 144Z" fill="#203FCE"/><path d="M288 95L310 66L335 55Z" fill="#FF6746"/></g></svg>
+<div class="mocktext"><small>遠山交流會</small><h3 id="sampletitle">新春聯誼例會</h3><p id="sampledetail">週五晚間　18:30–21:00</p></div></div>
+<div class="mockfoot"><div><strong id="themename">山光青綠</strong><div class="chips"><i></i><i></i><i></i></div></div><a class="btn" id="apply" href="demo.html?create=a">套用模板試填</a></div>
+</div></div></div></section>
+<section class="story" id="story-section"><svg class="hills" width="900" height="190" viewBox="0 0 900 190" aria-hidden="true" fill="none" stroke="currentColor" stroke-width=".9"><path d="M-5 14 C165 -27 310 151 522 93 S780 51 939 116"/><path d="M-5 20 C165 -23 310 156 522 98 S780 54 939 120"/><path d="M-5 26 C165 -19 310 161 522 103 S780 57 939 124"/><path d="M-5 32 C165 -15 310 166 522 108 S780 60 939 128"/><path d="M-5 38 C165 -11 310 171 522 113 S780 63 939 132"/><path d="M-5 44 C165 -7 310 176 522 118 S780 66 939 136"/><path d="M-5 50 C165 -3 310 181 522 123 S780 69 939 140"/><path d="M-5 56 C165 1 310 186 522 128 S780 72 939 144"/><path d="M-5 62 C165 5 310 191 522 133 S780 75 939 148"/><path d="M-5 68 C165 9 310 196 522 138 S780 78 939 152"/><path d="M-5 74 C165 13 310 201 522 143 S780 81 939 156"/><path d="M-5 80 C165 17 310 206 522 148 S780 84 939 160"/><path d="M-5 86 C165 21 310 211 522 153 S780 87 939 164"/><path d="M-5 92 C165 25 310 216 522 158 S780 90 939 168"/><path d="M-5 98 C165 29 310 221 522 163 S780 93 939 172"/><path d="M-5 104 C165 33 310 226 522 168 S780 96 939 176"/><path d="M-5 110 C165 37 310 231 522 173 S780 99 939 180"/><path d="M-5 116 C165 41 310 236 522 178 S780 102 939 184"/><path d="M-5 122 C165 45 310 241 522 183 S780 105 939 188"/><path d="M-5 128 C165 49 310 246 522 188 S780 108 939 192"/><path d="M-5 134 C165 53 310 251 522 193 S780 111 939 196"/></svg><div class="wrap pair"><div><div class="kicker">鹿鳴的故事</div><h2>相聚，<br>從優雅的款待開始。</h2></div>
+<div><p>「我會帶一位家人，她吃素。」「不好意思，她臨時有事。」兩句群組訊息，秘書就得回頭翻報名表、重算餐數，再通知餐廳。</p>
+<p>九色鹿設計鹿鳴，讓這些變動都能回到同一筆報名。少找一次訊息，就多一點時間，在門口親自迎接來賓。</p><button class="btn gold" data-open="contact">洽詢社團試辦</button></div></div></section>
+<section class="questions zone"><div class="wrap pair"><div><div class="kicker">開始之前</div><h2>常見問題</h2><a class="plain" href="faq.html">查看全部問題</a></div><div><details open><summary>一筆可以報名 3 位以上嗎？</summary><p>可以。試用版預設每筆最多 6 位，包含報名人。按「＋」新增同行者，再逐位選餐。若主辦方另有設定，以當場上限與剩餘席次中較小的數字為準。</p></details><details><summary>餐廳與司儀各會看到哪些資料？</summary><p>餐廳聯列活動資訊、總席次與葷素份數。司儀聯只列同意唱名者的稱謂。試用版可分別列印或匯出 CSV，不會自動寄給餐廳或司儀。</p></details><details><summary>我已收到 LINE 邀請，到哪裡正式報名？</summary><p>請回到主辦方傳送的原活動連結，核對社團、日期與地點後，依邀請內容操作。鹿鳴官方帳號提供洽詢服務，加入好友不等於完成報名。</p></details><details><summary>試用資料會存在哪裡？</summary><p>首頁互動只在當下頁面演示。完整試用的社團、活動、報名與交接紀錄保存在目前瀏覽器的本機儲存空間，沒有多裝置同步，也沒有登入權限區分。若瀏覽器不允許儲存，離開或重整就可能遺失資料。請只使用虛構資料。</p></details></div></div></section>
+</main>
+<footer><div class="wrap">
+<div class="fttop"><a class="logo" href="#home-section"><img class="mainlogo" width="184" height="40" src="logos/LuMing-A.svg" alt="鹿鳴 LuMing"></a><div><a href="demo.html">例會試用</a><a href="trial.html">社團體驗</a><a href="faq.html">常見問題</a><a href="https://line.me/R/ti/p/@305whcyz" target="_blank" rel="noopener noreferrer">LINE 官方帳號</a><a href="https://www.ninedr.com/" target="_blank" rel="noopener noreferrer">九色鹿官網</a></div></div>
+<div class="ftbase"><span>© 2026 九色鹿有限公司　Ninedr</span><div><a href="faq.html#data">試用資料說明</a><a href="privacy.html">隱私權政策</a><a href="terms.html">服務條款</a><button type="button" data-preference>分析設定</button></div></div>
+</div></footer>
+<dialog id="invite" aria-labelledby="invitetitle">
+<button class="dismiss" type="button" aria-label="關閉邀請說明" data-close><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button><div class="kicker">會員與來賓</div>
+<h2 id="invitetitle">收到活動邀請了嗎？</h2>
+<p>請回到 LINE 群組或主辦人傳給你的訊息，開啟該場活動的專屬連結。先確認主辦社團、日期與地點，再依邀請內容報名。</p>
+<p>已報名想改人數或餐別？請從原邀請或報名回執查看可用操作。若找不到連結或活動已截止，請直接聯絡主辦人。</p>
+<p class="notice">本站的試用名單獨立保存，不會送出正式報名，也無法查詢主辦方的會員資料。</p>
+<div class="linebuttons"><button class="btn" data-close>我知道了</button><a class="plain" href="faq.html#members">會員常見問題</a></div></dialog>
+<dialog id="contact" aria-labelledby="contacttitle">
+<button type="button" class="dismiss" data-close aria-label="關閉主辦洽詢"><svg aria-hidden="true" class="icon close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+<div class="kicker">社團主辦人</div><h2 id="contacttitle">聊聊下一場活動</h2>
+<p>先整理活動需求，再到鹿鳴 LINE 官方帳號貼上訊息。請勿填寫會員個資。</p>
+<div class="askgrid"><label>活動類型<select id="format"><option>一般例會</option><option>社友聯誼</option><option>授證或交接典禮</option><option>青年論壇</option><option>跨會交流</option><option>其他活動</option></select></label>
+<label>預計人數<select id="amount"><option>30 人以內</option><option selected>31–60 人</option><option>61–100 人</option><option>101–200 人</option><option>201 人以上</option></select></label></div>
+<label>活動日期（選填）<input id="nextdate" type="date"></label><label>洽詢訊息<textarea id="brief" rows="4"></textarea></label>
+<div class="linebuttons"><button class="btn light" id="copy">複製訊息</button><a class="btn" href="https://line.me/R/ti/p/@305whcyz" target="_blank" rel="noopener noreferrer">開啟 LINE</a></div><small id="copied" role="status">開啟 LINE 後，請自行貼上並傳送。此處不會自動送出。</small></dialog>
+</body></html>

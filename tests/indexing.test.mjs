@@ -24,13 +24,20 @@ test('runtime HTML and headers isolate production, previews, errors and verifica
  }};`});
  try {
  for(const host of ['www.ninedr.com','ninedr-web.kun-fol627.workers.dev','test.ninedr.com']){
-  for(const path of ['/','/insights/example','/geo/','/golfkit/faq.html']){
+  for(const path of ['/','/insights/example','/geo/','/golfkit/faq.html','/luming/','/luming/faq']){
    const r=await mf.dispatchFetch(`https://${host}${path}`);const h=await r.text();
    const expected=host==='www.ninedr.com'?'index, follow':'noindex, follow';
    assert.equal(r.headers.get('x-robots-tag'),expected);
    assert.match(h,new RegExp('content="'+expected+'"'));
    assert.equal((h.match(/name="robots"/g)||[]).length,1);
    assert.ok(!h.includes('googlebot'));
+  }
+ }
+ for (const route of ['demo','trial','privacy','terms','metrics']){
+  for(const suffix of ['', '.html', '/']){
+   const r=await mf.dispatchFetch('https://www.ninedr.com/luming/'+route+suffix+'?create=a');
+   assert.equal(r.headers.get('x-robots-tag'),'noindex, follow');
+   assert.match(await r.text(),/name="robots" content="noindex, follow"/);
   }
  }
  const error=await mf.dispatchFetch('https://www.ninedr.com/missing');assert.equal(error.status,404);assert.equal(error.headers.get('x-robots-tag'),'noindex, follow');
